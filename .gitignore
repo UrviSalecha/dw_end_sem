@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Airflow generated files
+airflow_project/logs/
+airflow_project/airflow.cfg
+airflow_project/airflow.db
+airflow_project/webserver_config.py
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
