@@ -1,0 +1,6 @@
+# Mumbai:
+# - Dimple = 600
+# - Farah = 0 completed rides, excluded from driver_stats.
+# Mumbai average = 600.
+
+# Therefore, Dimple's fare is equal to the average, not above it.

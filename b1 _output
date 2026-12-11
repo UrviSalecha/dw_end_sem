@@ -1,0 +1,29 @@
+#QUESTION 1: Section B 
+SELECT 
+d.name AS driver_name,COALESCE(r.name, 'Direct') AS referred_by
+FROM drivers d
+LEFT JOIN drivers r
+ON d.referred_by = r.driver_id;
+
+# Picutre inserted for proof in github 
+
+-- b2 question
+-- answer
+SELECT d.name AS driver_name, COUNT(r.ride_id) AS completed_rides
+FROM drivers d
+LEFT JOIN rides r ON d.driver_id = r.driver_id AND r.status = 'Completed'
+GROUP BY d.name
+ORDER BY completed_rides DESC;
+
+-- Output: 
+
+-- QUESTION B3:
+SELECT d.city,COUNT(r.ride_id) AS total_rides,SUM(r.fare) AS total_fare,
+    ROUND((SUM(r.fare)::NUMERIC / SUM(r.distance_km)::NUMERIC),2) AS fare_per_km
+FROM drivers d
+JOIN rides r
+ON d.driver_id = r.driver_id
+WHERE r.status = 'Completed'
+GROUP BY d.city
+HAVING SUM(r.fare) > 500
+ORDER BY total_fare DESC;

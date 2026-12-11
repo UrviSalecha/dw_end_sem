@@ -1,0 +1,27 @@
+…or create a new repository on the command line
+echo "# dw_end_sem" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/UrviSalecha/dw_end_sem.git
+git push -u origin main
+…or push an existing repository from the command line
+git remote add origin https://github.com/UrviSalecha/dw_end_sem.git
+git branch -M main
+git push -u origin main
+
+.venv\Scripts\activate.bat
+.\.venv311\Scripts\Activate.ps1
+
+ & .\.venv311\Scripts\python.exe r.py
+
+deactivate 
+ & .\.venv311\Scripts\python.exe r.py
+
+docker compose exec airflow-dag-processor ls /opt/airflow/dags
+
+docker compose ps 
+docker compose exec airflow-apiserver airflow dags list
+
+docker compose logs --tail=100 airflow-dag-processor
